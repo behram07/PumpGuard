@@ -1,16 +1,20 @@
+# macOS
+.DS_Store
+
+# IntelliJ
+.idea/
+*.iml
+
+# Maven build çıktısı
+target/
+
 # Compiled class file
 *.class
 
 # Log file
 *.log
 
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
+# Package Files
 *.jar
 *.war
 *.nar
@@ -18,12 +22,14 @@
 *.zip
 *.tar.gz
 *.rar
+# Maven Wrapper'ın kendi jar'ı repoda kalmalı
+!.mvn/wrapper/maven-wrapper.jar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# JVM crash logs
 hs_err_pid*
 replay_pid*
 
-#Secrets - never commit
+# Secrets - never commit
 .env
 *.env
 *-key.json

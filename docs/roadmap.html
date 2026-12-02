@@ -1,0 +1,246 @@
+<title>PumpGuard Yol Haritası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a student's own build plan
+   IDEA a hand-drawn developer roadmap chart: one spine, yellow stations, cream side topics
+   PICTURE the roadmap itself, full width, clickable nodes, progress filling in
+   COLOUR white ground, black ink, highlighter yellow, cream, connector blue
+   TYPE Balsamiq Sans for nodes and title + Inter for reading text
+   LAYOUT title + progress across the top, map beneath; phone: spine on the left edge */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--ink:light-dark(#111111,#ececec);--mute:light-dark(#5b5b5b,#a3a3a8);--y:#ffd93b;--cream:light-dark(#fff4c7,#2b2818);--line:light-dark(#2463eb,#5b8cff);--edge:light-dark(#111111,#d9d9d9);--done:light-dark(#e7e7e7,#26272c);--panel:light-dark(#ffffff,#18191e);--ms:#2463eb}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Balsamiq Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lead{max-width:62ch;margin:0 0 18px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:end}
+.prog{border:2px solid var(--edge);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.prog b{font:700 28px/1 "Balsamiq Sans",sans-serif}
+.bar{height:12px;border:2px solid var(--edge);border-radius:8px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border:2px solid var(--edge);border-radius:4px;display:inline-block}
+.map{position:relative;max-width:1040px;margin:0 auto;padding-bottom:20px}
+.map::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px solid var(--line);transform:translateX(-2px)}
+.phase{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:110px;row-gap:12px;grid-auto-flow:row dense;padding-block:22px}
+.pnode{grid-column:1/-1;justify-self:center;z-index:1;background:var(--y);color:#111;border:2px solid #111;border-radius:8px;padding:10px 20px;font:700 19px/1.2 "Balsamiq Sans",sans-serif;text-align:center;max-width:420px}
+.pnode small{display:block;font:500 13px/1.3 Inter,sans-serif;margin-top:3px}
+.topic{position:relative;appearance:none;width:100%;text-align:left;cursor:pointer;background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:7px;padding:9px 12px 9px 38px;font:400 16px/1.3 "Balsamiq Sans",sans-serif;min-height:44px}
+.topic:hover{transform:translateY(-1px);box-shadow:3px 3px 0 var(--edge)}
+.topic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.topic.opt{border-style:dashed;background:transparent}
+.topic::before{content:"";position:absolute;left:11px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--edge);border-radius:50%;background:var(--bg)}
+.topic.done{background:var(--done);color:var(--mute);text-decoration:line-through}
+.topic.done::before{background:#1f9d55;border-color:#1f9d55;box-shadow:inset 0 0 0 3px var(--bg)}
+.l{grid-column:1}
+.r{grid-column:2}
+.l::after,.r::after{content:"";position:absolute;top:50%;width:55px;border-top:2px dashed var(--line)}
+.l::after{left:100%}
+.r::after{right:100%}
+.ms{position:relative;z-index:1;margin:6px auto 10px;max-width:460px;background:var(--ms);color:#fff;border:2px solid #111;border-radius:10px;padding:12px 16px;text-align:center;font:700 17px/1.3 "Balsamiq Sans",sans-serif}
+.ms small{display:block;font:400 14px/1.4 Inter,sans-serif;opacity:.92;margin-top:4px}
+.endn{position:relative;z-index:1;width:max-content;max-width:100%;margin:10px auto 0;background:#111;color:#fff;border-radius:999px;padding:8px 18px;font:700 16px "Balsamiq Sans",sans-serif}
+.arch h2,.start h2{font:700 28px/1.1 "Balsamiq Sans",sans-serif;margin:0 0 8px}
+.arch{border-top:2px solid var(--edge)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.scroll{overflow-x:auto}
+pre.mermaid{background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:12px;margin:0}
+ol.today{padding-left:22px;margin:8px 0 0}
+ol.today li{margin-bottom:6px}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--y) 30%,transparent);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--panel);border-left:2px solid var(--edge);transform:translateX(105%);transition:transform .25s;z-index:10;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+#dr.open{transform:none;box-shadow:-8px 0 0 rgba(0,0,0,.06)}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:18px 20px 10px;border-bottom:2px solid var(--edge)}
+.dh h3{font:700 24px/1.15 "Balsamiq Sans",sans-serif;margin:2px 0 0}
+.dh .ph{font-size:14px;color:var(--mute)}
+.x{appearance:none;border:2px solid var(--edge);background:transparent;color:var(--ink);border-radius:8px;width:40px;height:40px;font-size:20px;cursor:pointer;flex:none}
+.db{overflow-y:auto;padding:14px 20px 24px;flex:1}
+.db h4{font:700 16px "Balsamiq Sans",sans-serif;margin:18px 0 6px}
+.db ul{padding-left:20px;margin:0}
+.db li{margin-bottom:6px}
+.ok{background:color-mix(in srgb,#1f9d55 12%,transparent);border-left:4px solid #1f9d55;padding:8px 12px;border-radius:4px}
+.tip{background:color-mix(in srgb,var(--line) 10%,transparent);border-left:4px solid var(--line);padding:8px 12px;border-radius:4px;margin-top:12px}
+.db a{color:var(--line)}
+.tg{margin:0 20px 16px;appearance:none;border:2px solid var(--edge);background:var(--y);color:#111;font:700 16px "Balsamiq Sans",sans-serif;border-radius:8px;min-height:46px;cursor:pointer}
+.tg.on{background:#1f9d55;color:#fff}
+.rs{appearance:none;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:14px Inter,sans-serif;padding:6px 0;margin-top:6px}
+@media(max-width:760px){
+.top{grid-template-columns:minmax(0,1fr)}
+.cols{grid-template-columns:minmax(0,1fr)}
+.map::before{left:14px}
+.phase{grid-template-columns:minmax(0,1fr);padding-left:40px}
+.pnode{justify-self:start;text-align:left;margin-left:-40px}
+.l,.r{grid-column:1}
+.l::after{left:auto;right:100%;width:24px}
+.r::after{width:24px}
+.ms{margin-left:0}
+.endn{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){#dr,.bar i{transition:none}.topic:hover{transform:none}}
+</style>
+
+<section class="band">
+  <div class="wrap top">
+    <div>
+      <h1>PumpGuard Yol Haritası</h1>
+      <p class="lead">Hocanın tavsiyesine göre sıralandı: önce cloud'da çalışan bir prototip (Faz 0–4), sonra anomali tespiti ve iş emirleri. Bir kutuya tıkla: ne yapacağını, ne zaman bitmiş sayılacağını ve kaynakları gör. Tamamladıklarını işaretle, bu tarayıcıda hatırlanır.</p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <div><b id="pc">0</b> / <span id="pt">0</span> adım tamam</div>
+      <div class="bar"><i id="pb"></i></div>
+      <button class="rs" id="reset" type="button">İlerlemeyi sıfırla</button>
+    </div>
+  </div>
+  <div class="wrap legend">
+    <span><i class="sw" style="background:var(--y)"></i>Faz</span>
+    <span><i class="sw" style="background:var(--cream)"></i>Yapılacak konu</span>
+    <span><i class="sw" style="border-style:dashed"></i>Bonus, zaman kalırsa</span>
+    <span><i class="sw" style="background:var(--ms)"></i>Kilometre taşı</span>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="map" id="map"></div>
+</section>
+
+<section class="band arch">
+  <div class="wrap cols">
+    <div class="start">
+      <h2>Bugün nereden başlarım?</h2>
+      <p style="margin:0;color:var(--mute)">Kod yazmadan önce şu dört şey. Hepsi bir iki akşamlık iş.</p>
+      <ol class="today">
+        <li>GitHub'da <code>PumpGuard</code> reposunu aç, mevcut klasörleri commit'le.</li>
+        <li>JDK 21, Docker Desktop ve gcloud CLI kur, üçünün de çalıştığını gör.</li>
+        <li><code>data/SKAB/valve1/0.csv</code> dosyasını aç, sütunları ve zaman aralıklarını not et.</li>
+        <li>start.spring.io'dan <code>ingest-service</code> iskeletini üret ve CSV'yi satır satır loglayan ilk versiyonu yaz. Pub/Sub bile yok, sadece okuma.</li>
+      </ol>
+      <p class="tip">Kural: her faz bir feature branch, her branch bir Pull Request. Böylece "saubere Git-Historie" kendiliğinden oluşur.</p>
+    </div>
+    <div>
+      <h2>Hedef mimari</h2>
+      <div class="scroll">
+<pre class="mermaid">
+flowchart LR
+  CSV[(SKAB CSV)] --> ING[ingest-service]
+  ING -- sensor-readings --> PS{{Pub/Sub}}
+  PS --> ANA[analysis-service]
+  ANA --> DB[(PostgreSQL)]
+  ANA -- anomaly-events --> PS2{{Pub/Sub}}
+  PS2 --> ALA[alarm-service]
+  ALA --> DB
+  ALA --> API[/REST API iş emirleri/]
+  DB --> GRA[Grafana]
+</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside id="dr" aria-hidden="true" role="dialog" aria-labelledby="dt">
+  <div class="dh">
+    <div><div class="ph" id="dp"></div><h3 id="dt"></h3></div>
+    <button class="x" id="dx" type="button" aria-label="Kapat">×</button>
+  </div>
+  <div class="db" id="dbody"></div>
+  <button class="tg" id="dtg" type="button">Tamamlandı olarak işaretle</button>
+</aside>
+
+<script>
+{
+const P=[
+{t:"Faz 0 · Hazırlık",w:"Hafta 1",k:[
+ {id:"tools",s:"l",t:"Araçları kur",d:"Projede kullanacağın her şeyi bilgisayarına kur. Sürümleri baştan sabitlersen ileride sürpriz yaşamazsın.",st:["JDK 21 (Eclipse Temurin) ve IntelliJ IDEA Community","Docker Desktop","Google Cloud CLI (<code>gcloud</code>) ve emülatör bileşeni: <code>gcloud components install pubsub-emulator</code>","Git + GitHub hesabı"],ok:"<code>java -version</code>, <code>docker run hello-world</code> ve <code>gcloud --version</code> hatasız çalışıyor.",L:[["Eclipse Temurin","https://adoptium.net/"],["gcloud CLI kurulumu","https://cloud.google.com/sdk/docs/install"]]},
+ {id:"repo",s:"r",t:"GitHub repo ve branch kuralları",d:"Tek bir repo (monorepo): üç servis, docker-compose, grafana ve docs aynı yerde. Hoca temiz Git geçmişi istiyor, bunu en başta kurarsan bedavaya gelir.",st:["Repo oluştur, mevcut klasörleri ilk commit olarak yükle","<code>.gitignore</code>: <code>target/</code>, <code>.idea/</code>, <code>.env</code>, <code>.DS_Store</code>","Branch adı: <code>feature/ingest-replay</code>, <code>feature/compose-setup</code> gibi","Her iş PR ile <code>main</code>'e girer; commit mesajları kısa ve anlamlı (ör. <code>feat(ingest): replay with original timing</code>)"],ok:"README iskeletini ekleyen ilk PR merge edildi.",L:[["Conventional Commits","https://www.conventionalcommits.org/"]]},
+ {id:"skab",s:"l",t:"SKAB verisini tanı",d:"Kodlamadan önce verini anla. SKAB dosyaları <code>;</code> ile ayrılmış CSV'lerdir; satırlar yaklaşık 1 saniye arayla gelir.",st:["Sütunlar: <code>datetime; Accelerometer1RMS; Accelerometer2RMS; Current; Pressure; Temperature; Thermocouple; Voltage; Volume Flow RateRMS; anomaly; changepoint</code>","Senin dört sensörün: titreşim = Accelerometer1RMS, sıcaklık = Temperature, akım = Current, basınç = Pressure","<code>anomaly-free</code> klasörü normal aralığı bulmak için, <code>valve1</code>/<code>valve2</code>/<code>other</code> test için","Python veya Excel ile bir dosyanın min/max/ortalamasına bak"],ok:"<code>docs/data-notes.md</code> içinde sütunlar, birimler ve normal aralıklar yazılı.",L:[["SKAB GitHub","https://github.com/waico/SKAB"]]},
+ {id:"concepts",s:"r",t:"Kavramları oku",d:"Projenin teorisi bunlar. Raporda ve sunumda bu kelimelerle konuşacaksın.",st:["Pub/Sub: topic, subscription, ack, at-least-once teslimat","12 faktör: III Config, VI Processes (stateless), X Dev/prod parity, XI Logs","Docker: image, container, volume, network"],ok:"Bu dört kavramı birer cümleyle kendi notlarına yazabiliyorsun.",L:[["The Twelve-Factor App","https://12factor.net/"],["Pub/Sub genel bakış","https://cloud.google.com/pubsub/docs/overview"]]}
+]},
+{t:"Faz 1 · Lokal altyapı",w:"Hafta 2",k:[
+ {id:"compose",s:"l",t:"docker-compose.yml",d:"Kod yazmadan önce altyapıyı ayağa kaldır: PostgreSQL, Pub/Sub emülatörü ve Grafana. Ayarlar <code>.env</code> dosyasından gelir (12 faktör: Config).",st:["<code>postgres:16</code> + kalıcı volume","Emülatör: <code>gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators</code> imajı, komut <code>gcloud beta emulators pubsub start --host-port=0.0.0.0:8085 --project=pumpguard-local</code>","<code>grafana/grafana</code> port 3000","Şifreler <code>.env</code>'de, repoya <code>.env.example</code> koy"],ok:"<code>docker compose up</code> ile üç container ayakta, <code>localhost:3000</code> açılıyor.",L:[["Docker Compose","https://docs.docker.com/compose/"],["Pub/Sub emülatörü","https://cloud.google.com/pubsub/docs/emulator"]]},
+ {id:"topics",s:"r",t:"Topic ve subscription oluştur",d:"Emülatör boş başlar ve arayüzü yoktur. Topic ve subscription'ı her açılışta bir script oluştursun.",st:["Topic: <code>sensor-readings</code>, subscription: <code>sensor-readings-analysis</code>","REST ile: <code>curl -X PUT localhost:8085/v1/projects/pumpguard-local/topics/sensor-readings</code>","Subscription için gövde: <code>{\"topic\":\"projects/pumpguard-local/topics/sensor-readings\"}</code>","Bu script'i compose'a küçük bir init servisi olarak ekle"],ok:"Compose her açıldığında topic ve subscription otomatik var.",L:[["Pub/Sub REST API","https://cloud.google.com/pubsub/docs/reference/rest"]]}
+]},
+{t:"Faz 2 · ingest-service",w:"Hafta 2–3",k:[
+ {id:"ingsk",s:"l",t:"Spring Boot iskeleti",d:"İlk servisin. start.spring.io'dan üret ve Pub/Sub'a bağla.",st:["Java 21, Maven, Spring Boot 3.x; bağımlılıklar: Actuator + <code>spring-cloud-gcp-starter-pubsub</code>","Lokal env: <code>SPRING_CLOUD_GCP_PUBSUB_EMULATOR_HOST=localhost:8085</code>, <code>SPRING_CLOUD_GCP_PROJECT_ID=pumpguard-local</code>","Loglar stdout'a (Spring zaten öyle yapar, dosyaya yazma)"],ok:"Uygulama açılıyor ve emülatöre bağlanıyor, hata yok.",L:[["start.spring.io","https://start.spring.io/"],["Spring Cloud GCP","https://github.com/GoogleCloudPlatform/spring-cloud-gcp"]]},
+ {id:"replay",s:"r",t:"CSV okuma ve replay",d:"Projenin kalbi: satırları orijinal zaman aralıklarıyla yayınla ki gerçek bir canlı akış gibi davransın.",st:["Her satırda bir önceki satırla zaman farkını hesapla, <code>Thread.sleep(fark / SPEED_FACTOR)</code>","Mesaj JSON: <code>{machineId, timestamp, vibration, temperature, current, pressure}</code>","Env değişkenleri: <code>DATA_FILE</code>, <code>SPEED_FACTOR</code>, <code>MACHINE_ID</code>, <code>TOPIC</code>","İpucu: önce sadece loglayan versiyonu yaz, sonra publish ekle"],ok:"Logda saniyede yaklaşık bir mesaj, emülatörde mesajlar birikiyor.",L:[]},
+ {id:"ingtest",s:"l",t:"Parser için unit test",d:"CSV satırını nesneye çeviren sınıfı JUnit ile test et. CI kurduğunda ilk testin hazır olur.",st:["Doğru satır, eksik sütun, ondalık formatı","Zaman farkı hesabını ayrı metoda al ve test et"],ok:"<code>mvn test</code> yeşil.",L:[]}
+]},
+{t:"Faz 3 · Kaydet ve göster",w:"Hafta 3–4",k:[
+ {id:"persist",s:"l",t:"analysis-service v0: oku ve kaydet",d:"Şimdilik anomali tespiti yok. Mesajı al, veritabanına yaz, sonra ack ver. Sıralama önemli: önce commit, sonra ack.",st:["Flyway ile <code>V1__sensor_reading.sql</code>: <code>machine_id, ts, vibration, temperature, current, pressure</code>","<code>UNIQUE (machine_id, ts)</code> ve <code>INSERT ... ON CONFLICT DO NOTHING</code> (ileride resilience testinde seni kurtaracak)","Subscriber: <code>PubSubTemplate.subscribe(...)</code>, ack'i başarılı yazımdan sonra","DB bağlantısı env'den: <code>SPRING_DATASOURCE_URL</code> vb."],ok:"<code>SELECT count(*) FROM sensor_reading</code> sürekli artıyor.",L:[["Flyway ile migration","https://www.baeldung.com/database-migrations-with-flyway"]]},
+ {id:"grafana",s:"r",t:"Grafana dashboard",d:"Elle tıklayarak değil, provisioning dosyalarıyla kur. Böylece cloud'da da aynı dashboard açılır.",st:["<code>grafana/provisioning/datasources/postgres.yml</code>","Dashboard JSON'u <code>grafana/dashboards/</code> içinde","Sorgu: <code>SELECT ts AS time, vibration FROM sensor_reading WHERE $__timeFilter(ts) ORDER BY ts</code>","Yenileme 5 sn, dört sensör için dört panel"],ok:"Canlı akan grafikler görünüyor. Ekran görüntüsü al, README'de kullanacaksın.",L:[["Grafana provisioning","https://grafana.com/docs/grafana/latest/administration/provisioning/"]]},
+ {id:"docker",s:"l",t:"Dockerfile'lar",d:"Her servis için bir image. Cloud'da da tam olarak bu image'lar çalışacak (Dev/Prod parity).",st:["Multi-stage: Maven ile build, <code>eclipse-temurin:21-jre</code> ile çalıştır","Servisleri compose'a ekle, ayarlar sadece env değişkenleriyle"],ok:"Tek <code>docker compose up</code> ile veri akıyor ve Grafana'da görünüyor.",L:[["Spring Boot ve Docker","https://spring.io/guides/topicals/spring-boot-docker/"]]}
+]},
+{t:"Faz 4 · Cloud'a taşı",w:"Hafta 4–5",ms:1,k:[
+ {id:"gcp",s:"l",t:"GCP projesi ve bütçe alarmı",d:"Her şeyden önce bütçe alarmı. Öğrenci kredisini unutulan bir veritabanı yiyip bitirebilir.",st:["Proje oluştur, billing bağla, bütçe alarmı (ör. 10 €)","API'leri aç: Cloud Run, Pub/Sub, Cloud SQL Admin, Artifact Registry, Secret Manager","Bölge seç ve hep onu kullan (ör. <code>europe-west3</code>)"],ok:"Bütçe alarmı aktif, API'ler açık.",L:[["Bütçe alarmı","https://cloud.google.com/billing/docs/how-to/budgets"]]},
+ {id:"sql",s:"r",t:"Pub/Sub ve Cloud SQL",d:"Lokal emülatörün yerini gerçek Pub/Sub, lokal Postgres'in yerini Cloud SQL alır. Kod değişmez, sadece env.",st:["<code>gcloud pubsub topics create sensor-readings</code> + subscription","Cloud SQL Postgres, en küçük shared-core makine","DB şifresi Secret Manager'da","Kullanmadığın günler instance'ı durdur: <code>gcloud sql instances patch NAME --activation-policy=NEVER</code>"],ok:"Lokalden bağlanıp tabloyu görebiliyorsun.",L:[["Cloud Run'dan Cloud SQL'e bağlanma","https://cloud.google.com/sql/docs/postgres/connect-run"]]},
+ {id:"run",s:"l",t:"Artifact Registry ve Cloud Run",d:"Image'ları push et ve deploy et. Önemli tuzak: Cloud Run istek gelmeyince CPU'yu kısar, oysa senin servislerin arka planda mesaj dinliyor.",st:["Image'ları Artifact Registry'ye push et","analysis-service: <code>gcloud run deploy ... --min-instances=1 --no-cpu-throttling --add-cloudsql-instances=... --set-secrets=...</code>","ingest-service'i Cloud Run <b>Job</b> olarak düşün: replay bitince kapanır, sürekli para yemez","Alternatif: push subscription (Pub/Sub HTTP ile servise gönderir). Hangisini seçtiğini README'de gerekçelendir"],ok:"Cloud'da veri akıyor ve Cloud SQL'e yazılıyor; loglar Cloud Logging'de.",L:[["Cloud Run deploy","https://cloud.google.com/run/docs/deploying"],["Cloud Run Jobs","https://cloud.google.com/run/docs/create-jobs"]]},
+ {id:"grafcloud",s:"r",t:"Grafana cloud'da",d:"Aynı Grafana image'ı ve provisioning dosyalarını Cloud Run'a deploy et. Ya da Grafana Cloud'un ücretsiz katmanını Cloud SQL'e bağla.",st:["Admin şifresini Secret Manager'dan ver","Datasource'u Cloud SQL'e yönlendir"],ok:"Bir public URL'de canlı grafikler. Ekran kaydı al: ilk kanıtın bu.",L:[]}
+]},
+{t:"Faz 5 · CI/CD",w:"Hafta 6",k:[
+ {id:"ci",s:"l",t:"CI: her PR'da build ve test",d:"<code>.github/workflows/ci.yml</code>: her Pull Request'te üç servisi derle ve test et.",st:["<code>actions/setup-java</code> + <code>mvn -B verify</code>","Matrix ile üç servis ya da <code>paths</code> filtresi","Testcontainers ile gerçek Postgres'e karşı entegrasyon testi"],ok:"PR'larda yeşil tik görünüyor.",L:[["Testcontainers + Spring Boot","https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/"]]},
+ {id:"cd",s:"r",t:"CD: main'e merge olunca deploy",d:"Merge sonrası image build, push ve Cloud Run deploy otomatik olsun.",st:["Kimlik: Workload Identity Federation (JSON key repoya girmesin)","<code>google-github-actions/auth</code> ve <code>google-github-actions/deploy-cloudrun</code>","Image tag olarak commit SHA kullan"],ok:"Bir PR'ı merge ediyorsun, birkaç dakika sonra cloud'da yeni sürüm çalışıyor.",L:[["google-github-actions/auth","https://github.com/google-github-actions/auth"],["deploy-cloudrun","https://github.com/google-github-actions/deploy-cloudrun"]]},
+ {id:"protect",s:"l",t:"Branch protection",d:"<code>main</code>'e doğrudan push'u kapat, merge için CI'ın yeşil olmasını zorunlu yap.",st:["Settings → Branches → kural ekle"],ok:"Kırmızı CI ile merge butonu kilitli.",L:[]}
+]},
+{t:"Faz 6 · Anomali tespiti",w:"Hafta 7",k:[
+ {id:"thr",s:"l",t:"Eşik kuralı",d:"Bir değer sınırı geçerse anomali. Sınırlar koda gömülmez, env'den gelir.",st:["<code>VIBRATION_MAX</code>, <code>TEMPERATURE_MAX</code> vb.","Sınırları <code>anomaly-free</code> verisinden çıkar (ör. ortalama + 3σ)","Kuralı saf bir sınıf yap, unit test yaz"],ok:"valve1 dosyasındaki bariz anomaliler yakalanıyor.",L:[]},
+ {id:"trend",s:"r",t:"Trend kuralı",d:"Yavaş yükselen titreşimi sınır aşılmadan yakalamak için: son N değerin hareketli ortalaması ya da eğimi.",st:["Pencere: son N ölçüm (ör. 30)","Eğim: basit doğrusal regresyon, eşik env'den","Stateless kal: pencereyi bellekte değil DB'den oku (<code>ORDER BY ts DESC LIMIT N</code>). Yoksa restart'ta kaybolur ve iki instance'ta bozulur"],ok:"Eşik aşılmadan önce bir trend anomalisi üretilen bir örnek gösterebiliyorsun.",L:[]},
+ {id:"anev",s:"l",t:"anomaly-events yayınla",d:"Tespit edilen anomaliyi hem DB'ye yaz hem de yeni topic'e gönder.",st:["Topic: <code>anomaly-events</code>","Mesaj: <code>{machineId, sensor, rule, value, ts}</code>","<code>anomaly</code> tablosu, Grafana'da anomalileri işaretle"],ok:"Grafana'da anomaliler grafik üzerinde işaretli.",L:[]},
+ {id:"eval",s:"r",o:1,t:"SKAB etiketleriyle karşılaştır",d:"SKAB'ın <code>anomaly</code> sütunu gerçek cevabı veriyor. Kurallarının ne kadar iyi olduğunu ölç.",st:["Basit precision / recall tablosu README'de"],ok:"Tablo README'de.",L:[]}
+]},
+{t:"Faz 7 · alarm-service",w:"Hafta 8",k:[
+ {id:"group",s:"l",t:"Anomalileri grupla",d:"Aynı problem için tek iş emri: aynı makine + sensör için açık iş emri varsa anomaliyi ona bağla, yoksa yenisini aç.",st:["<code>work_order</code> tablosu: <code>id, machine_id, sensor, status, opened_at, closed_at</code>","Çift kaydı DB engellesin: <code>CREATE UNIQUE INDEX ... ON work_order(machine_id, sensor) WHERE status = 'OPEN'</code>"],ok:"50 anomali geldi, tek açık iş emri oluştu.",L:[]},
+ {id:"api",s:"r",t:"REST API",d:"İş emirlerini listele ve kapat.",st:["<code>GET /api/work-orders?status=OPEN</code>","<code>GET /api/work-orders/{id}</code>","<code>POST /api/work-orders/{id}/close</code>","MockMvc testleri"],ok:"curl ile listeleyip kapatabiliyorsun.",L:[]},
+ {id:"swagger",s:"l",o:1,t:"Swagger UI",d:"springdoc-openapi ile API dokümantasyonu otomatik çıkar, demo için de çok iyi görünür.",st:["<code>springdoc-openapi-starter-webmvc-ui</code>"],ok:"<code>/swagger-ui.html</code> açılıyor.",L:[["springdoc","https://springdoc.org/"]]}
+]},
+{t:"Faz 8 · Resilience testi",w:"Hafta 9",k:[
+ {id:"alo",s:"l",t:"At-least-once ve idempotency",d:"Pub/Sub bir mesajı birden fazla kez gönderebilir. Çözümün zaten hazır: önce commit sonra ack, ve UNIQUE kısıtı ile tekrar gelen mesaj sessizce atlanır.",st:["Ack deadline'ı anla","Duplicate gelince ne olduğunu loglarda göster"],ok:"Bunu iki cümleyle açıklayabiliyorsun.",L:[["Hata durumları","https://cloud.google.com/pubsub/docs/handling-failures"]]},
+ {id:"restart",s:"r",t:"Restart testi ve kayıt",d:"Hocaya kanıt: analysis-service işlem sırasında yeniden başlar, hiçbir veri kaybolmaz ve çift kaydedilmez.",st:["Ingest çalışırken analysis-service'i durdur (lokal: <code>docker compose stop</code>, cloud: yeni revision deploy)","Cloud Console'da biriken unacked mesajları göster","Servisi başlat, birikenler işlenir","Kanıt sorgusu: <code>SELECT count(*), count(DISTINCT (machine_id, ts)) FROM sensor_reading</code> eşit ve CSV satır sayısına eşit"],ok:"Test ekran kaydı hazır.",L:[]},
+ {id:"dlq",s:"l",o:1,t:"Dead-letter topic",d:"Bozuk bir mesaj sonsuz döngüye girmesin: 5 denemeden sonra dead-letter topic'e gitsin.",st:[],ok:"Bozuk mesaj DLQ'da.",L:[]}
+]},
+{t:"Faz 9 · Teslim",w:"Hafta 10",k:[
+ {id:"readme",s:"l",t:"README",d:"Hocanın listesi: özet, özellikler, kullanım kılavuzu, ekran görüntüleri, mimari diyagram.",st:["Mermaid ile mimari diyagram (GitHub doğrudan çizer)","Lokal ve cloud için çalıştırma adımları","Env değişkenleri tablosu","PostgreSQL seçiminin gerekçesi ve TimescaleDB notu"],ok:"Hiç görmemiş biri README ile lokal sürümü çalıştırabiliyor.",L:[["GitHub'da Mermaid","https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams"]]},
+ {id:"demo",s:"r",t:"Cloud demo kaydı",d:"Cloud'da çalışan sistemin 3–5 dakikalık kaydı: veri akışı, Grafana, bir anomali, bir iş emri, resilience testi.",st:[],ok:"Video linki README'de.",L:[]},
+ {id:"cleanup",s:"l",t:"Temizlik",d:"Not verildikten sonra Cloud SQL ve min-instance'lı servisleri kapat.",st:[],ok:"Faturada sürpriz yok.",L:[]},
+ {id:"tsdb",s:"r",o:1,t:"TimescaleDB denemesi",d:"Hocanın sorusuna pratik cevap: <code>sensor_reading</code> tablosunu hypertable yap ve farkı anlat. Uygulama kodu aynı kalır, sadece bir migration.",st:["Lokal compose'da <code>timescale/timescaledb</code> image'ı","<code>SELECT create_hypertable('sensor_reading','ts')</code>"],ok:"README'de kısa bir karşılaştırma.",L:[["TimescaleDB docs","https://docs.timescale.com/"]]}
+]}
+];
+const KEY="pumpguard-roadmap-v1";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const all=P.flatMap(p=>p.k.map(k=>({...k,ph:p.t})));
+const byId=Object.fromEntries(all.map(k=>[k.id,k]));
+const map=document.getElementById("map");
+map.innerHTML=P.map(p=>`<div class="phase"><div class="pnode">${p.t}<small>${p.w}</small></div>${p.k.map(k=>`<button type="button" class="topic ${k.s}${k.o?" opt":""}" data-id="${k.id}">${k.t}</button>`).join("")}</div>${p.ms?`<div class="ms">Kilometre taşı: cloud'da çalışan prototip<small>Hocanın ilk istediği bu. Buraya kadar gelince projen zaten geçer; sonrası artı puan.</small></div>`:""}`).join("")+`<div class="endn">Teslim</div>`;
+const pc=document.getElementById("pc"),pt=document.getElementById("pt"),pb=document.getElementById("pb");
+const core=all.filter(k=>!k.o);
+function paint(){
+  document.querySelectorAll(".topic").forEach(b=>b.classList.toggle("done",!!done[b.dataset.id]));
+  const n=core.filter(k=>done[k.id]).length;
+  pc.textContent=n;pt.textContent=core.length;pb.style.width=(100*n/core.length)+"%";
+}
+const dr=document.getElementById("dr"),dt=document.getElementById("dt"),dp=document.getElementById("dp"),db=document.getElementById("dbody"),tg=document.getElementById("dtg");
+let cur=null,lastBtn=null;
+function open(id,btn){
+  const k=byId[id];if(!k)return;cur=id;lastBtn=btn;
+  dp.textContent=k.ph+(k.o?" · bonus":"");dt.textContent=k.t;
+  db.innerHTML=`<p>${k.d}</p>${k.st.length?`<h4>Adımlar</h4><ul>${k.st.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}<h4>Bitti sayılır, eğer</h4><div class="ok">${k.ok}</div>${k.L.length?`<h4>Kaynaklar</h4><ul>${k.L.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join("")}</ul>`:""}`;
+  setTg();dr.classList.add("open");dr.setAttribute("aria-hidden","false");document.getElementById("dx").focus();
+}
+function setTg(){const on=!!done[cur];tg.classList.toggle("on",on);tg.textContent=on?"Tamamlandı ✓ (geri al)":"Tamamlandı olarak işaretle"}
+function close(){dr.classList.remove("open");dr.setAttribute("aria-hidden","true");if(lastBtn)lastBtn.focus()}
+map.addEventListener("click",e=>{const b=e.target.closest(".topic");if(b)open(b.dataset.id,b)});
+document.getElementById("dx").addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+tg.addEventListener("click",()=>{if(!cur)return;if(done[cur])delete done[cur];else done[cur]=1;save();setTg();paint()});
+document.getElementById("reset").addEventListener("click",function(){
+  if(this.dataset.c){done={};save();paint();this.textContent="İlerlemeyi sıfırla";delete this.dataset.c}
+  else{this.dataset.c=1;this.textContent="Emin misin? Tekrar tıkla"}
+});
+paint();
+}
+</script>
