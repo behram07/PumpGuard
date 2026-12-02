@@ -8,5 +8,29 @@
 # Maven build çıktısı
 target/
 
-# Gizli ayarlar (şifreler vb.)
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+# Maven Wrapper'ın kendi jar'ı repoda kalmalı
+!.mvn/wrapper/maven-wrapper.jar
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
+
+# Secrets - never commit
 .env
+*.env
+*-key.json
+service-account*.json
