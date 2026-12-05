@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 import java.io.BufferedReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
+import java.time.LocalDateTime;
 
 @Component
 public class ReplayRunner implements CommandLineRunner {
@@ -18,11 +20,16 @@ public class ReplayRunner implements CommandLineRunner {
     private final String dataFile;
     private final String machineId;
 
+    private final double speedFactor;
+
     public ReplayRunner(@Value("${pumpguard.data-file}") String dataFile,
-                        @Value("${pu") String machineId) {
+                        @Value("${pumpguard.machine-id") String machineId,
+                        @Value("${pumpguard.speed-factor}") double speedFactor) {
         this.dataFile = dataFile;
         this.machineId = machineId;
+        this.speedFactor = speedFactor;
     }
+
 
     @Override
     public void run(String... args) throws Exception {
@@ -31,11 +38,21 @@ public class ReplayRunner implements CommandLineRunner {
             reader.readLine();
             String line;
             int count = 0;
+            LocalDateTime previous = null;
             while((line = reader.readLine()) != null) {
                 if(line.isBlank()) continue;
                 SensorReading reading = SkabCsvParser.parseLine(line, machineId);
+
+                if(previous != null) {
+                    long gapMillis = Duration.between(previous, reading.timestamp()).toMillis();
+                    if(gapMillis > 0) {
+                        Thread.sleep((long) (gapMillis / speedFactor));
+                    }
+                }
+                previous = reading.timestamp();
+
                 count++;
-                if(count <= 5) log.info("{}", reading);
+                log.info("{}", reading);
             }
             log.info("Done: {} readings", count);
         }

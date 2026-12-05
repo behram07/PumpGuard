@@ -5,3 +5,4 @@ spring:
 pumpguard:
   data-file: ${DATA_FILE:../data/SKAB/other/9.csv}
   machine-id: ${MACHINE_ID:pump-1}
+  speed-factor: ${SPEED_FACTOR:10}
