@@ -1,8 +1,13 @@
 spring:
   application:
     name: ingest-service
+  cloud:
+    gcp:
+      project-id: ${PUBSUB_PROJECT_ID:pumpguard-local}
 
 pumpguard:
   data-file: ${DATA_FILE:../data/SKAB/other/9.csv}
   machine-id: ${MACHINE_ID:pump-1}
   speed-factor: ${SPEED_FACTOR:10}
+  topic: ${TOPIC:sensor-readings}
+

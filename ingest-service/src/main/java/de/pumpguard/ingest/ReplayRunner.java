@@ -19,15 +19,17 @@ public class ReplayRunner implements CommandLineRunner {
 
     private final String dataFile;
     private final String machineId;
-
     private final double speedFactor;
+    private final ReadingPublisher publisher;
 
     public ReplayRunner(@Value("${pumpguard.data-file}") String dataFile,
-                        @Value("${pumpguard.machine-id") String machineId,
-                        @Value("${pumpguard.speed-factor}") double speedFactor) {
+                        @Value("${pumpguard.machine-id}") String machineId,
+                        @Value("${pumpguard.speed-factor}") double speedFactor,
+                        ReadingPublisher publisher) {
         this.dataFile = dataFile;
         this.machineId = machineId;
         this.speedFactor = speedFactor;
+        this.publisher = publisher;
     }
 
 
@@ -52,7 +54,7 @@ public class ReplayRunner implements CommandLineRunner {
                 previous = reading.timestamp();
 
                 count++;
-                log.info("{}", reading);
+                publisher.publish(reading);
             }
             log.info("Done: {} readings", count);
         }
