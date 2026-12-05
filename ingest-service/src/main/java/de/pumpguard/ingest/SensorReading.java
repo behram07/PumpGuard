@@ -1,0 +1,12 @@
+package de.pumpguard.ingest;
+
+import java.time.LocalDateTime;
+
+public record SensorReading(
+        String machineId,
+        LocalDateTime timestamp,
+        double vibration,
+        double temperature,
+        double current,
+        double pressure) {
+}
