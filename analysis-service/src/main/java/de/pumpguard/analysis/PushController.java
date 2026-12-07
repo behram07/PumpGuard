@@ -26,10 +26,13 @@ public class PushController {
 
     @PostMapping("/pubsub/push")
     public ResponseEntity<Void> receive(@RequestBody PushRequest request) {
-        byte[] bytes = Base64.getDecoder().decode(request.message().data());
-        String json = new String(bytes, StandardCharsets.UTF_8);
-        SensorReading reading = jsonMapper.readValue(json, SensorReading.class);
-
+        SensorReading reading;
+        try {
+            reading = parse(request);
+        } catch (RuntimeException e) {
+            log.error("Dropping malformed message: {}", e.getMessage());
+            return ResponseEntity.noContent().build();
+        }
         boolean inserted = repository.save(reading);
         if(inserted) {
             log.info("Saved {} {} (msg {})", reading.machineId(),
@@ -39,6 +42,16 @@ public class PushController {
                     reading.timestamp(), request.message().messageId());
         }
         return ResponseEntity.noContent().build();
+    }
+
+    private SensorReading parse(PushRequest request) {
+        byte[] bytes = Base64.getDecoder().decode(request.message().data());
+        String json = new String(bytes, StandardCharsets.UTF_8);
+        SensorReading reading = jsonMapper.readValue(json, SensorReading.class);
+        if(reading.machineId() == null || reading.timestamp() == null) {
+            throw new IllegalArgumentException("machineId and timestamp are required");
+        }
+        return reading;
     }
 
 }
