@@ -13,7 +13,7 @@ done
 
 curl -s -X PUT "${BASE}/subscriptions/analysis-sensor-readings" \
   -H "Content-Type: application/json" \
-  -d "{\"topic\":\"projects/${PUBSUB_PROJECT_ID}/topics/sensor-readings\"}" > /dev/null
+  -d "{\"topic\":\"projects/${PUBSUB_PROJECT_ID}/topics/sensor-readings\",\"pushConfig\":{\"pushEndpoint\":\"${ANALYSIS_PUSH_ENDPOINT}\"}}" > /dev/null
 
 curl -s -X PUT "${BASE}/subscriptions/alarm-anomalies" \
   -H "Content-Type: application/json" \
