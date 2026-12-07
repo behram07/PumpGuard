@@ -1,0 +1,10 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: analysis-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pumpguard}
+    username: ${DB_USER:pumpguard}
+    password: ${DB_PASSWORD:changeme}
