@@ -65,6 +65,20 @@ services:
       postgres:
         condition: service_healthy
 
+  ingest-service:
+    build: ./ingest-service
+    profiles: [ "app" ]
+    environment:
+      PUBSUB_PROJECT_ID: ${PUBSUB_PROJECT_ID}
+      SPRING_CLOUD_GCP_PUBSUB_EMULATOR_HOST: pubsub-emulator:8085
+      DATA_FILE: /data/SKAB/other/9.csv
+      SPEED_FACTOR: ${SPEED_FACTOR:-10}
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      pubsub-init:
+        condition: service_completed_successfully
+
 volumes:
   pgdata:
   grafana-data:
