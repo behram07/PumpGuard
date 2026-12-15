@@ -48,7 +48,53 @@ flowchart LR
 
 ## Getting Started
 
-_Coming soon._
+### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Java 21 (only needed to run services from the IDE)
+
+### Run the whole system
+
+```bash
+cp .env.example .env
+docker compose --profile app up -d --build
+```
+
+This starts the Pub/Sub emulator, PostgreSQL, Grafana, analysis-service and ingest-service.
+ingest-service replays one SKAB file and exits when it is done.
+
+Open Grafana at http://localhost:3000 (credentials from `.env`) → **Dashboards → PumpGuard**.
+
+To replay the data again:
+
+```bash
+docker compose --profile app up ingest-service
+```
+
+### Develop in the IDE
+
+Start only the infrastructure:
+
+```bash
+docker compose up -d
+```
+
+Then run the services from the IDE. ingest-service needs the environment variable
+`SPRING_CLOUD_GCP_PUBSUB_EMULATOR_HOST=localhost:8085`.
+
+| Service | Port |
+|---|---|
+| Pub/Sub emulator | 8085 |
+| PostgreSQL | 5432 |
+| Grafana | 3000 |
+| analysis-service | 8081 |
+
+### Stop
+
+```bash
+docker compose --profile app down      # keeps data
+docker compose --profile app down -v   # deletes all data (database, Grafana)
+```
 
 ## Screenshots
 
