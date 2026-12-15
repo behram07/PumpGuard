@@ -1,0 +1,15 @@
+apiVersion: 1
+
+datasources:
+  - name: PumpGuard DB
+    uid: pumpguard-db
+    type: grafana-postgresql-datasource
+    url: postgres:5432
+    user: ${DB_USER}
+    secureJsonData:
+      password: ${DB_PASSWORD}
+    jsonData:
+      database: ${DB_NAME}
+      sslmode: disable
+      postgresVersion: 1600
+    isDefault: true

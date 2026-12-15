@@ -15,6 +15,7 @@ services:
     environment:
       PUBSUB_HOST: pubsub-emulator:8085
       PUBSUB_PROJECT_ID: ${PUBSUB_PROJECT_ID}
+      ANALYSIS_PUSH_ENDPOINT: ${ANALYSIS_PUSH_ENDPOINT:-http://host.docker.internal:8081/pubsub/push}
     volumes:
       - ./infra/pubsub:/init:ro
     entrypoint: ["/bin/sh", "/init/create-topics.sh"]
@@ -39,13 +40,44 @@ services:
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
     ports:
       - "3000:3000"
     volumes:
       - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
     depends_on:
       postgres:
         condition: service_healthy
+
+  analysis-service:
+    build: ./analysis-service
+    profiles: [ "app" ]
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ingest-service:
+    build: ./ingest-service
+    profiles: [ "app" ]
+    environment:
+      PUBSUB_PROJECT_ID: ${PUBSUB_PROJECT_ID}
+      SPRING_CLOUD_GCP_PUBSUB_EMULATOR_HOST: pubsub-emulator:8085
+      DATA_FILE: /data/SKAB/other/9.csv
+      SPEED_FACTOR: ${SPEED_FACTOR:-10}
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      pubsub-init:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:
