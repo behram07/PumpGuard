@@ -25,7 +25,7 @@ public class ReadingPublisher {
     }
 
     public void publish(SensorReading reading) {
-        String json = jsonMapper.writeValueAsString(reading);;
+        String json = jsonMapper.writeValueAsString(reading);
         String messageId = pubSubTemplate.publish(topic, json).join();
         log.info("Published {} -> {}", messageId, json);
     }

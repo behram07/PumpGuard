@@ -10,7 +10,7 @@ detects unusual behaviour with rule-based checks and automatically creates maint
 
 | Feature | Description | Status |
 |---|---|---|
-| Live monitoring | Sensor data is streamed via Google Cloud Pub/Sub, stored in PostgreSQL and shown live in Grafana | ⏳ planned |
+| Live monitoring | Sensor data is streamed via Google Cloud Pub/Sub, stored in PostgreSQL and shown live in Grafana | ✅ done |
 | Rule-based anomaly detection | Threshold rule and trend rule (moving average / slope) detect slowly rising vibration before a limit is exceeded | ⏳ planned |
 | Maintenance orders | Related anomalies are grouped into exactly one maintenance order per problem; orders can be listed and closed via REST API | ⏳ planned |
 
@@ -104,7 +104,7 @@ _Coming soon._
 
 This project uses the **SKAB – Skoltech Anomaly Benchmark** dataset:
 real sensor data from a water pump test bench with labelled anomalies.
-See [`data/SKAB/README.md`](data/SKAB/README.md) for details.
+See the [SKAB repository](https://github.com/waico/SKAB) for details.
 
 Source: [github.com/waico/SKAB](https://github.com/waico/SKAB) – licensed under GPL-3.0.
 
