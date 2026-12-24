@@ -21,7 +21,7 @@ services:
     entrypoint: ["/bin/sh", "/init/create-topics.sh"]
 
   postgres:
-    image: postgres:16
+    image: postgres:18
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
@@ -29,7 +29,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata18:/var/lib/postgresql/
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
@@ -80,5 +80,5 @@ services:
         condition: service_completed_successfully
 
 volumes:
-  pgdata:
+  pgdata18:
   grafana-data:
