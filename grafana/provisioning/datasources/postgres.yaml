@@ -4,7 +4,7 @@ datasources:
   - name: PumpGuard DB
     uid: pumpguard-db
     type: grafana-postgresql-datasource
-    url: postgres:5432
+    url: ${DB_HOST}
     user: ${DB_USER}
     secureJsonData:
       password: ${DB_PASSWORD}
