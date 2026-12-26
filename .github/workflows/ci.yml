@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   pull_request:
@@ -33,3 +33,55 @@ jobs:
 
       - name: Build and test
         run: ./mvnw -B verify
+
+  deploy:
+    name: Deploy ${{ matrix.component }}
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: analysis-service
+            kind: services
+          - component: grafana
+            kind: services
+          - component: ingest-service
+            kind: jobs
+    concurrency:
+      group: deploy-${{ matrix.component }}
+    env:
+      PROJECT_ID: pumpguard-515216
+      REGION: europe-west1
+      REGISTRY: europe-west1-docker.pkg.dev
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Sign in to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+          workload_identity_provider: projects/842196411834/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: github-deployer@pumpguard-515216.iam.gserviceaccount.com
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Set image name
+        run: echo "IMAGE=$REGISTRY/$PROJECT_ID/pumpguard/${{ matrix.component }}:${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Build and push image
+        run: |
+          gcloud auth configure-docker "$REGISTRY" --quiet
+          docker build --platform linux/amd64 -t "$IMAGE" "./${{ matrix.component }}"
+          docker push "$IMAGE"
+
+      - name: Update Cloud Run
+        run: |
+          gcloud run ${{ matrix.kind }} update ${{ matrix.component }} \
+            --image "$IMAGE" --region "$REGION" --project "$PROJECT_ID" --quiet
